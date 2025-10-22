@@ -1,9 +1,8 @@
-// Drawer.js
-import { h } from "preact";
 import { useStore } from "@nanostores/preact";
-import { favouritesBooks } from "../context/LocalStorageContext.js";
-import BookItem from "./BookItem.tsx";
+import { favouritesBooks } from "../context/LocalStorageContext";
+import BookItem from "./BookItem";
 import BooksQuantity from "./BooksQuantity";
+import type { FavouriteBook } from "../types";
 
 const Drawer = () => {
   const $favouritesBooks = useStore(favouritesBooks);
@@ -21,12 +20,12 @@ const Drawer = () => {
           aria-label="close sidebar"
           class="drawer-overlay"
         ></label>
-        <section className="h-full bg-base-200 overflow-auto">
-          <h3 className="text-2xl ml-8 py-2">Favourite list</h3>
+        <section class="h-full bg-base-200 overflow-auto">
+          <h3 class="text-2xl ml-8 py-2">Favourite list</h3>
           <ul class="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
-            {$favouritesBooks.map(({ title, cover, ISBN }: any) => {
+            {$favouritesBooks.map(({ title, cover, ISBN }: FavouriteBook) => {
               return (
-                <li>
+                <li key={ISBN}>
                   <BookItem title={title} cover={cover} ISBN={ISBN} />
                 </li>
               );

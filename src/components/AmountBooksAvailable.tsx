@@ -6,8 +6,8 @@ const AmountBooksAvailable = () => {
   const $favouritesBooks = useStore(favouritesBooks);
 
   return (
-    <div className="mt-20">
-      <span className="text-2xl text-white font-semibold">
+    <div class="mt-20">
+      <span class="text-2xl text-white font-semibold">
         {books.library.length - $favouritesBooks.length} Books available
       </span>
     </div>

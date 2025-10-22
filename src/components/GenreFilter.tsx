@@ -6,27 +6,13 @@ import {
 } from "../context/BooksListContext";
 import { useState } from "preact/hooks";
 import { useStore } from "@nanostores/preact";
-export interface Book {
-  title: string;
-  pages: number;
-  genre: string;
-  cover: string;
-  synopsis: string;
-  year: number;
-  ISBN: string;
-  author: Author;
-}
-
-export interface Author {
-  name: string;
-  otherBooks: string[];
-}
+import type { BookWrapper } from "../types";
 
 const GenreFilter = () => {
   const [genreSelected, setGenreSelected] = useState<string>("");
   const $booksLibrary = useStore(booksLibrary);
   const genres = [
-    ...new Set(books.library.map((book: { book: Book }) => book.book?.genre)),
+    ...new Set(books.library.map((bookWrapper: BookWrapper) => bookWrapper.book.genre)),
   ];
 
   const selectGenre = (genre: string) => {
@@ -39,7 +25,7 @@ const GenreFilter = () => {
   };
   return (
     <div class="dropdown">
-      <div className="flex items-center gap-x-2">
+      <div class="flex items-center gap-x-2">
         <div tabIndex={0} role="button" class="btn m-1">
           Genres
         </div>
@@ -67,12 +53,12 @@ const GenreFilter = () => {
       </div>
       <ul
         tabIndex={0}
-        className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 flex flex-col gap-y-3"
+        class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52 flex flex-col gap-y-3"
       >
         {genres.map((genre: string) => (
-          <li>
+          <li key={genre}>
             <button
-              className={genreSelected === genre ? "active" : ""}
+              class={genreSelected === genre ? "active" : ""}
               onClick={() => selectGenre(genre)}
             >
               {genre}
